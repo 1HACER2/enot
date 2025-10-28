@@ -256,7 +256,25 @@
             font-weight: bold;
             text-decoration: none;
         }
-        
+        /* Стили для кнопок социальных сетей */
+.social-btn {
+    display: inline-flex;
+    align-items: center;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.social-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+    color: white;
+    text-decoration: none;
+}
         .nav-links {
             display: flex;
             list-style: none;
@@ -966,29 +984,54 @@
                     <p><strong>Email:</strong> info@raccoons.ru</p>
                     <p><strong>Режим работы:</strong> Пн-Пт: 9:00-18:00, Сб: 10:00-16:00</p>
                     
-                    <h3 style="margin-top: 40px;">Остались вопросы?</h3>
-                    <form id="contactForm" class="contact-form">
-                        <div class="form-group">
-                            <label for="contact-name">Ваше имя:</label>
-                            <input type="text" id="contact-name" required>
-                        </div>
-                        
-                        <div class="form-group">
-                            <label for="contact-email">Email:</label>
-                            <input type="email" id="contact-email" required>
-                        </div>
-                        
-                        <div class="form-group">
-                            <label for="contact-message">Сообщение:</label>
-                            <textarea id="contact-message" required placeholder="Напишите ваш вопрос..."></textarea>
-                        </div>
-                        
-                        <button type="submit" class="btn">Отправить сообщение</button>
-                    </form>
+                 <!-- Социальные сети -->
+                <div class="social-links" style="margin: 30px 0;">
+                    <h3 style="margin-bottom: 20px;">Мы в социальных сетях</h3>
+                    <div style="display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;">
+                        <a href="https://t.me/ferma_enotov" target="_blank" class="social-btn" style="background: #0088cc;">
+                            <span style="margin-right: 8px;">📱</span>Telegram
+                        </a>
+                        <a href="https://vk.com/ferma_enotov" target="_blank" class="social-btn" style="background: #4a76a8;">
+                            <span style="margin-right: 8px;">👥</span>ВКонтакте
+                        </a>
+                        <a href="https://ok.ru/ferma.enotov" target="_blank" class="social-btn" style="background: #ee8208;">
+                            <span style="margin-right: 8px;">🎓</span>Одноклассники
+                        </a>
+                    </div>
                 </div>
+
+                <!-- Ссылка на колледж -->
+                <div class="college-link" style="margin: 25px 0; padding: 20px; background: linear-gradient(135deg, #667eea, #764ba2); border-radius: 15px;">
+                    <h3 style="color: white; margin-bottom: 15px;">Наш партнер</h3>
+                    <p style="color: white; margin-bottom: 15px;">Совместный проект с</p>
+                    <a href="https://lsxt.my1.ru/" target="_blank" class="btn" style="background: linear-gradient(135deg, #f39c12, #e74c3c);">
+                        🎓 Лукояновский Губернский колледж
+                    </a>
+                </div>
+                
+                <h3 style="margin-top: 40px;">Остались вопросы?</h3>
+                <form id="contactForm" class="contact-form">
+                    <div class="form-group">
+                        <label for="contact-name">Ваше имя:</label>
+                        <input type="text" id="contact-name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="contact-email">Email:</label>
+                        <input type="email" id="contact-email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="contact-message">Сообщение:</label>
+                        <textarea id="contact-message" required placeholder="Напишите ваш вопрос..."></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn">Отправить сообщение</button>
+                </form>
             </div>
         </div>
-    </section>
+    </div>
+</section>
 
     <!-- Футер -->
     <footer>
@@ -1132,4 +1175,5 @@
         });
     </script>
 </body>
+
 </html>
