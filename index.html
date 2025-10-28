@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ферма канадских енотов - купить енота, услуги</title>
+    <style>
+        /* Общие стили */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            line-height: 1.6;
+            color: #2c3e50;
+            scroll-behavior: smooth;
+            text-align: center;
+            background: url('https://avatars.mds.yandex.net/i?id=d7cc963d893804af7a882e4515ad4e10_l-9097381-images-thumbs&n=13') no-repeat center center fixed;
+            background-size: cover;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        section {
+            padding: 100px 0;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+        
+        h1, h2, h3 {
+            margin-bottom: 25px;
+            color: #2c3e50;
+            text-align: center;
+            width: 100%;
+            font-weight: 700;
+        }
+        
+        h1 {
+            font-size: 3.5em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        h2 {
+            font-size: 2.8em;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, #3498db, #e74c3c);
+            border-radius: 2px;
+        }
+        
+        p {
+            margin-bottom: 20px;
+            text-align: center;
+            max-width: 800px;
+            width: 100%;
+            font-size: 1.1em;
+            line-height: 1.8;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            padding: 15px 35px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(52, 152, 219, 0.3);
+            text-align: center;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(52, 152, 219, 0.4);
+            background: linear-gradient(135deg, #2980b9, #3498db);
+        }
+
+        /* Стили для галереи */
+        .gallery-container {
+            max-width: 900px;
+            width: 100%;
+            margin: 40px auto;
+            position: relative;
+        }
+
+        .gallery-slider {
+            position: relative;
+            overflow: hidden;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+            background: #000;
+        }
+
+        .slides-container {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+            height: 500px;
+        }
+
+        .slide {
+            min-width: 100%;
+            height: 100%;
+            position: relative;
+        }
+
+        .slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .slide-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8));
+            color: white;
+            padding: 30px 20px 20px;
+            text-align: center;
+        }
+
+        .slide-caption h3 {
+            color: white;
+            margin-bottom: 10px;
+            font-size: 1.4em;
+        }
+
+        .gallery-nav {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 20px;
+            gap: 15px;
+        }
+
+        .nav-btn {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 20px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .nav-btn:hover {
+            transform: scale(1.1);
+            background: linear-gradient(135deg, #2980b9, #3498db);
+        }
+
+        .thumbnails {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .thumbnail {
+            width: 80px;
+            height: 60px;
+            border-radius: 8px;
+            overflow: hidden;
+            cursor: pointer;
+            opacity: 0.6;
+            transition: all 0.3s ease;
+            border: 3px solid transparent;
+        }
+
+        .thumbnail:hover {
+            opacity: 0.8;
+            transform: scale(1.05);
+        }
+
+        .thumbnail.active {
+            opacity: 1;
+            border-color: #3498db;
+            transform: scale(1.1);
+        }
+
+        .thumbnail img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .slide-counter {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(0,0,0,0.7);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            z-index: 10;
+        }
+        
+        /* Навигация */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(44, 62, 80, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 20px 0;
+            text-align: center;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+        
+        nav .container {
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            color: white;
+            font-size: 28px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .nav-links li {
+            margin: 0 20px;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            text-align: center;
+            font-weight: 500;
+            padding: 8px 16px;
+            border-radius: 25px;
+        }
+        
+        .nav-links a:hover {
+            color: #3498db;
+            background: rgba(255,255,255,0.1);
+        }
+        
+        /* Обложка */
+        #cover {
+            height: 100vh;
+            background: linear-gradient(135deg, rgba(44, 62, 80, 0.8), rgba(52, 152, 219, 0.8)), url('https://source.unsplash.com/random/1920x1080/?raccoon') no-repeat center center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        #cover::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 100" fill="%23ffffff" opacity="0.1"><polygon points="0,0 1000,50 1000,100 0,100"/></svg>');
+            background-size: cover;
+        }
+        
+        .cover-content {
+            max-width: 800px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .cover-content h1 {
+            font-size: 4em;
+            margin-bottom: 25px;
+            color: white;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+        }
+        
+        .cover-content p {
+            font-size: 1.4em;
+            margin-bottom: 40px;
+            color: white;
+            text-shadow: 1px 1px 4px rgba(0,0,0,0.5);
+        }
+        
+        /* О енотах */
+        #about {
+            background: white;
+            position: relative;
+        }
+        
+        #about::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 100px;
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            clip-path: polygon(0 0, 100% 0, 100% 100%, 0 30%);
+        }
+        
+        .about-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 50px;
+            width: 100%;
+            margin-top: 50px;
+        }
+        
+        .about-text {
+            max-width: 800px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        /* Покупка енотов */
+        #purchase {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        #purchase h2, #purchase h3 {
+            color: white;
+        }
+        
+        #purchase h2::after {
+            background: linear-gradient(90deg, #ffffff, #f39c12);
+        }
+        
+        .purchase-info {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 40px;
+            margin-top: 30px;
+            width: 100%;
+        }
+        
+        .purchase-details {
+            max-width: 800px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        
+        .purchase-details ul {
+            text-align: center;
+            margin-bottom: 30px;
+            list-style-position: inside;
+        }
+        
+        .purchase-details li {
+            margin-bottom: 15px;
+            text-align: center;
+            font-size: 1.1em;
+        }
+        
+        .price {
+            font-size: 2.5em;
+            color: #f39c12;
+            font-weight: bold;
+            margin: 25px 0;
+            text-align: center;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        /* Услуги */
+        #services {
+            background: white;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 35px;
+            margin-top: 50px;
+            max-width: 1100px;
+            width: 100%;
+            justify-items: center;
+        }
+        
+        .service-card {
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+            padding: 40px 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            width: 100%;
+            max-width: 370px;
+            border: 1px solid rgba(0,0,0,0.05);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #3498db, #e74c3c);
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+        
+        .service-card h3 {
+            color: #2c3e50;
+            font-size: 1.5em;
+        }
+        
+        .service-price {
+            color: #e74c3c;
+            font-weight: bold;
+            margin: 20px 0;
+            text-align: center;
+            font-size: 1.3em;
+        }
+        
+        /* Оформление заказа */
+        #order {
+            background: linear-gradient(135deg, #74b9ff 0%, #0984e3 100%);
+            color: white;
+        }
+        
+        #order h2, #order h3 {
+            color: white;
+        }
+        
+        #order h2::after {
+            background: linear-gradient(90deg, #ffffff, #fdcb6e);
+        }
+        
+        .order-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin: 40px 0;
+            max-width: 1100px;
+            width: 100%;
+            justify-items: center;
+        }
+        
+        .order-option {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            max-width: 300px;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        
+        .order-option:hover {
+            transform: translateY(-8px);
+            background: rgba(255,255,255,0.15);
+        }
+        
+        .order-option h3 {
+            color: white;
+            margin-bottom: 15px;
+            font-size: 1.4em;
+        }
+        
+        .order-option .price {
+            color: #fdcb6e;
+            font-weight: bold;
+            font-size: 1.4em;
+            margin-top: 20px;
+        }
+        
+        .order-form {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(15px);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-top: 40px;
+            max-width: 600px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+        
+        /* Контакты */
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 40px;
+            margin-top: 30px;
+            width: 100%;
+        }
+        
+        .contact-details {
+            max-width: 800px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .contact-details p {
+            margin-bottom: 15px;
+            text-align: center;
+            font-size: 1.1em;
+        }
+        
+        .contact-form {
+            max-width: 600px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+            text-align: center;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            text-align: center;
+            width: 100%;
+            color: #2c3e50;
+        }
+        
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            max-width: 400px;
+            padding: 12px 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+            text-align: center;
+            transition: all 0.3s ease;
+            background: white;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #3498db;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+        }
+        
+        .form-group textarea {
+            height: 150px;
+            resize: vertical;
+        }
+        
+        /* Футер */
+        footer {
+            background: linear-gradient(135deg, #2c3e50, #34495e);
+            color: white;
+            text-align: center;
+            padding: 40px 0;
+            width: 100%;
+        }
+        
+        /* Анимации */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .fade-in {
+            animation: fadeInUp 0.8s ease-out;
+        }
+        
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .gallery-container {
+                margin: 20px auto;
+            }
+
+            .slides-container {
+                height: 400px;
+            }
+
+            .slide-caption {
+                padding: 20px 15px 15px;
+            }
+
+            .slide-caption h3 {
+                font-size: 1.2em;
+            }
+
+            .thumbnail {
+                width: 60px;
+                height: 45px;
+            }
+
+            .nav-links {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .nav-links li {
+                margin: 5px 0;
+            }
+            
+            .cover-content h1 {
+                font-size: 2.5em;
+            }
+            
+            .cover-content p {
+                font-size: 1.1em;
+            }
+            
+            h1 {
+                font-size: 2.5em;
+            }
+            
+            h2 {
+                font-size: 2em;
+            }
+            
+            .services-grid,
+            .order-options {
+                grid-template-columns: 1fr;
+            }
+            
+            .container {
+                width: 95%;
+            }
+            
+            section {
+                padding: 60px 0;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .slides-container {
+                height: 300px;
+            }
+
+            .nav-btn {
+                width: 40px;
+                height: 40px;
+                font-size: 16px;
+            }
+
+            .thumbnail {
+                width: 50px;
+                height: 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Навигация -->
+    <nav>
+        <div class="container">
+            <a href="#cover" class="logo">Ферма канадских енотов</a>
+            <ul class="nav-links">
+                <li><a href="#cover">Главная</a></li>
+                <li><a href="#about">О енотах</a></li>
+                <li><a href="#purchase">Покупка</a></li>
+                <li><a href="#services">Услуги</a></li>
+                <li><a href="#order">Заказ</a></li>
+                <li><a href="#contacts">Контакты</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Обложка -->
+    <section id="cover">
+        <div class="container">
+            <div class="cover-content fade-in">
+                <h1>Ферма канадских енотов</h1>
+                <p>Элитная ферма канадских енотов. Здоровые питомцы с документами и пожизненной поддержкой от экспертов</p>
+                <a href="#order" class="btn">Выбрать енота</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- О енотах -->
+    <section id="about">
+        <div class="container">
+            <h2>Канадские еноты</h2>
+            <div class="about-content">
+                <div class="about-text fade-in">
+                    <p>Канадские еноты — это уникальные животные, известные своим высоким интеллектом, любознательностью и характерной "маской" на мордочке. Эти удивительные создания обладают ловкими лапами, которые позволяют им открывать различные контейнеры и даже двери.</p>
+                    <p>В домашних условиях еноты проявляют себя как активные, игривые и общительные питомцы. Они требуют особого ухода, просторного вольера и постоянного внимания со стороны хозяев.</p>
+                    <p>Средняя продолжительность жизни канадского енота в неволе составляет 12-16 лет при правильном уходе и питании.</p>
+                </div>
+                
+                <!-- Галерея -->
+                <div class="gallery-container fade-in">
+                    <div class="gallery-slider">
+                        <div class="slide-counter">1/6</div>
+                        <div class="slides-container">
+                            <div class="slide">
+                                <img src="https://avatars.mds.yandex.net/i?id=71cfbce4071671582db45e86011c2a08_l-15547930-images-thumbs&n=13" alt="Енот с любопытным взглядом">
+                                <div class="slide-caption">
+                                    <h3>Любопытный малыш</h3>
+                                    <p>Наши еноты всегда интересуются окружающим миром</p>
+                                </div>
+                            </div>
+                            <div class="slide">
+                                <img src="https://avatars.mds.yandex.net/i?id=169656e2cffb98127d5516705428466a_sr-8315541-images-thumbs&n=13" alt="Енот с характерной маской">
+                                <div class="slide-caption">
+                                    <h3>Характерная маска</h3>
+                                    <p>Уникальная окраска мордочки - визитная карточка енотов</p>
+                                </div>
+                            </div>
+                            <div class="slide">
+                                <img src="https://masterpiecer-images.s3.yandex.net/5fa9542da24e5de:upscaled" alt="Играющий енот">
+                                <div class="slide-caption">
+                                    <h3>Игривый характер</h3>
+                                    <p>Еноты обожают игры и активное времяпровождение</p>
+                                </div>
+                            </div>
+                           
+                        </div>
+                    </div>
+                    
+                    <div class="gallery-nav">
+                        <button class="nav-btn prev-btn">❮</button>
+                        <div class="thumbnails">
+                            <div class="thumbnail active" data-index="0">
+                                <img src="https://avatars.mds.yandex.net/i?id=71cfbce4071671582db45e86011c2a08_l-15547930-images-thumbs&n=13" alt="Миниатюра 1">
+                            </div>
+                            <div class="thumbnail" data-index="1">
+                                <img src="https://avatars.mds.yandex.net/i?id=169656e2cffb98127d5516705428466a_sr-8315541-images-thumbs&n=13" alt="Миниатюра 2">
+                            </div>
+                            <div class="thumbnail" data-index="2">
+                                <img src="https://masterpiecer-images.s3.yandex.net/5fa9542da24e5de:upscaled" alt="Миниатюра 3">
+                            </div>
+                    
+                        </div>
+                        <button class="nav-btn next-btn">❯</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Остальные секции остаются без изменений -->
+    <!-- Покупка енотов -->
+    <section id="purchase">
+        <div class="container">
+            <h2>Приобретение енота</h2>
+            <p>Мы предлагаем здоровых, привитых и социализированных канадских енотов с полным пакетом документов</p>
+            
+            <div class="purchase-info">
+                <div class="purchase-details fade-in">
+                    <h3>Условия продажи</h3>
+                    <ul>
+                        <li>Все еноты проходят ветеринарный осмотр и имеют необходимые прививки</li>
+                        <li>Предоставляем полный пакет документов, включая ветеринарный паспорт</li>
+                        <li>Консультация по содержанию и уходу за енотом в течение первого года</li>
+                        <li>Гарантия здоровья животного на момент продажи</li>
+                        <li>Требуется подтверждение наличия подходящих условий для содержания</li>
+                    </ul>
+                    
+                    <div class="price">от 45 000 ₽</div>
+                    
+                    <h3>Контактная информация</h3>
+                    <p>Телефон: +7 (904) 714-17-40</p>
+                    <p>Email: purchase@raccoons.ru</p>
+                    <p>Нижегородская область, Лукояновский район, село Ульяново, улица Пролетарская, дом 130</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Услуги -->
+    <section id="services">
+        <div class="container">
+            <h2>Наши услуги</h2>
+            <p>Профессиональные услуги для владельцев енотов и любителей экзотических животных</p>
+            
+            <div class="services-grid">
+                <div class="service-card fade-in">
+                    <h3>Консультации по уходу</h3>
+                    <p>Профессиональные консультации по содержанию, кормлению и уходу за енотами от опытных специалистов</p>
+                    <div class="service-price">от 2 000 ₽/час</div>
+                    <a href="#order" class="btn" style="padding: 10px 25px; font-size: 16px;">Заказать</a>
+                </div>
+                
+                <div class="service-card fade-in">
+                    <h3>Дрессировка енотов</h3>
+                    <p>Обучение енотов базовым командам, социализация и коррекция нежелательного поведения</p>
+                    <div class="service-price">от 5 000 ₽/занятие</div>
+                    <a href="#order" class="btn" style="padding: 10px 25px; font-size: 16px;">Заказать</a>
+                </div>
+                
+                <div class="service-card fade-in">
+                    <h3>Фотосессии с енотами</h3>
+                    <p>Профессиональные фотосессии с участием наших енотов для частных лиц и коммерческих проектов</p>
+                    <div class="service-price">от 10 000 ₽/сессия</div>
+                    <a href="#order" class="btn" style="padding: 10px 25px; font-size: 16px;">Заказать</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Оформление заказа -->
+    <section id="order">
+        <div class="container">
+            <h2>Оформление заказа</h2>
+            <p>Выберите интересующую вас услугу и оставьте заявку</p>
+            
+            <div class="order-options">
+                <div class="order-option fade-in">
+                    <h3>Покупка енота</h3>
+                    <p>Здоровый канадский енот с документами</p>
+                    <div class="price">45 000 ₽</div>
+                </div>
+                
+                <div class="order-option fade-in">
+                    <h3>Консультация</h3>
+                    <p>Профессиональная консультация по уходу</p>
+                    <div class="price">2 000 ₽/час</div>
+                </div>
+                
+                <div class="order-option fade-in">
+                    <h3>Дрессировка</h3>
+                    <p>Обучение и социализация енота</p>
+                    <div class="price">5 000 ₽</div>
+                </div>
+            </div>
+            
+            <div class="order-form fade-in">
+                <h3>Форма заказа</h3>
+                <form id="orderForm">
+                    <div class="form-group">
+                        <label for="service">Выберите услугу:</label>
+                        <select id="service" required>
+                            <option value="">-- Выберите услугу --</option>
+                            <option>Покупка енота</option>
+                            <option>Консультация по уходу</option>
+                            <option>Дрессировка</option>
+                            <option>Фотосессия</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="name">Ваше имя:</label>
+                        <input type="text" id="name" placeholder="Введите ваше имя" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Телефон:</label>
+                        <input type="tel" id="phone" placeholder="+7 (999) 123-45-67" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email:</label>
+                        <input type="email" id="email" placeholder="your@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Комментарий:</label>
+                        <textarea id="message" placeholder="Дополнительная информация или вопросы"></textarea>
+                    </div>
+                    <button type="submit" class="btn">Отправить заявку</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Контакты -->
+    <section id="contacts">
+        <div class="container">
+            <h2>Контакты</h2>
+            
+            <div class="contact-info">
+                <div class="contact-details fade-in">
+                    <h3>Свяжитесь с нами</h3>
+                    <p><strong>Адрес:</strong> Нижегородская область, Лукояновский район, село Ульяново, улица Пролетарская, дом 130</p>
+                    <p><strong>Телефон:</strong> +7 (902) 681-62-77</p>
+                    <p><strong>Email:</strong> info@raccoons.ru</p>
+                    <p><strong>Режим работы:</strong> Пн-Пт: 9:00-18:00, Сб: 10:00-16:00</p>
+                    
+                    <h3 style="margin-top: 40px;">Остались вопросы?</h3>
+                    <form id="contactForm" class="contact-form">
+                        <div class="form-group">
+                            <label for="contact-name">Ваше имя:</label>
+                            <input type="text" id="contact-name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="contact-email">Email:</label>
+                            <input type="email" id="contact-email" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="contact-message">Сообщение:</label>
+                            <textarea id="contact-message" required placeholder="Напишите ваш вопрос..."></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn">Отправить сообщение</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer>
+        <div class="container">
+            <p>© 2025 Ферма канадских енотов. Все права защищены.</p>
+            <p style="margin-top: 10px; opacity: 0.8;">www.ферма-енотов.рф</p>
+        </div>
+    </footer>
+
+    <script>
+        // Галерея
+        class Gallery {
+            constructor() {
+                this.currentSlide = 0;
+                this.slides = document.querySelectorAll('.slide');
+                this.thumbnails = document.querySelectorAll('.thumbnail');
+                this.slidesContainer = document.querySelector('.slides-container');
+                this.counter = document.querySelector('.slide-counter');
+                this.totalSlides = this.slides.length;
+                
+                this.init();
+            }
+            
+            init() {
+                // Кнопки навигации
+                document.querySelector('.prev-btn').addEventListener('click', () => this.prevSlide());
+                document.querySelector('.next-btn').addEventListener('click', () => this.nextSlide());
+                
+                // Миниатюры
+                this.thumbnails.forEach(thumb => {
+                    thumb.addEventListener('click', () => {
+                        const index = parseInt(thumb.getAttribute('data-index'));
+                        this.goToSlide(index);
+                    });
+                });
+                
+                // Автопрокрутка
+                this.startAutoPlay();
+                
+                // Пауза при наведении
+                this.slidesContainer.addEventListener('mouseenter', () => this.stopAutoPlay());
+                this.slidesContainer.addEventListener('mouseleave', () => this.startAutoPlay());
+                
+                this.updateGallery();
+            }
+            
+            updateGallery() {
+                // Перемещение слайдов
+                this.slidesContainer.style.transform = `translateX(-${this.currentSlide * 100}%)`;
+                
+                // Обновление счетчика
+                this.counter.textContent = `${this.currentSlide + 1}/${this.totalSlides}`;
+                
+                // Обновление активной миниатюры
+                this.thumbnails.forEach((thumb, index) => {
+                    thumb.classList.toggle('active', index === this.currentSlide);
+                });
+            }
+            
+            nextSlide() {
+                this.currentSlide = (this.currentSlide + 1) % this.totalSlides;
+                this.updateGallery();
+            }
+            
+            prevSlide() {
+                this.currentSlide = (this.currentSlide - 1 + this.totalSlides) % this.totalSlides;
+                this.updateGallery();
+            }
+            
+            goToSlide(index) {
+                this.currentSlide = index;
+                this.updateGallery();
+            }
+            
+            startAutoPlay() {
+                this.autoPlayInterval = setInterval(() => this.nextSlide(), 5000);
+            }
+            
+            stopAutoPlay() {
+                if (this.autoPlayInterval) {
+                    clearInterval(this.autoPlayInterval);
+                }
+            }
+        }
+
+        // Инициализация галереи после загрузки DOM
+        document.addEventListener('DOMContentLoaded', () => {
+            new Gallery();
+        });
+
+        // Плавная прокрутка для навигации
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                window.scrollTo({
+                    top: targetElement.offsetTop - 80,
+                    behavior: 'smooth'
+                });
+            });
+        });
+        
+        // Обработка формы заказа
+        document.getElementById('orderForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Спасибо за ваш заказ! Мы свяжемся с вами в ближайшее время.');
+            this.reset();
+        });
+        
+        // Обработка формы обратной связи
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Спасибо за ваше сообщение! Мы ответим вам в ближайшее время.');
+            this.reset();
+        });
+
+        // Анимация появления элементов при скролле
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Наблюдаем за элементами с классом fade-in
+        document.querySelectorAll('.fade-in').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
